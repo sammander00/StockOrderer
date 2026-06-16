@@ -65,7 +65,7 @@
   body.mode-setup .take-cell, body.mode-setup .ord-cell{opacity:.45}
   /* remove button only in setup mode, only on custom rows */
   .rm{display:none;border:none;background:transparent;color:var(--blood);font-size:18px;font-weight:700;cursor:pointer;line-height:1;padding:2px 4px;border-radius:3px}
-  body.mode-setup .row.custom .rm{display:inline-block}
+  body.mode-setup .row .rm{display:inline-block}
   .addbtn{width:calc(100% - 0px);margin:4px 0 10px;display:none;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ember);border:1.5px dashed var(--ember);border-radius:6px;padding:11px;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
   body.mode-setup .addbtn{display:flex}
   .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);border-top:2px solid var(--blood);padding:11px 12px calc(11px + env(safe-area-inset-bottom));display:flex;gap:8px}
@@ -81,6 +81,17 @@
   .search input:focus{outline:none;border-color:var(--blood)}
   .empty{display:none;text-align:center;color:var(--ash);font-size:14px;padding:40px 20px}
   .footnote{text-align:center;padding:18px 20px 6px;color:var(--rule);font-family:"Barlow Condensed",sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  .restorebar{margin:14px 12px 0;padding:11px 14px;background:var(--char);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .restorebar .rb-txt{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--bone-dim)}
+  .restorebar .rb-btn{border:1.5px solid var(--ember);background:transparent;color:var(--ember);font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:4px;cursor:pointer}
+  .backuppanel{display:none;margin:16px 12px 0;padding:14px;background:var(--char);border:1px solid var(--line);border-radius:8px}
+  body.mode-setup .backuppanel{display:block}
+  .backuppanel .bp-head{font-family:"Oswald",sans-serif;font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--bone)}
+  .backuppanel .bp-sub{font-size:12.5px;color:var(--bone-dim);margin:5px 0 12px;line-height:1.45}
+  .backuppanel .bp-btns{display:flex;gap:8px}
+  .backuppanel .bp-btn{flex:1;border:1.5px solid var(--rule);background:transparent;color:var(--bone);font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:11px 8px;border-radius:5px;cursor:pointer}
+  .backuppanel .bp-btn:active{transform:translateY(1px)}
+  @media (min-width:560px){.restorebar,.backuppanel{max-width:620px;margin-left:auto;margin-right:auto}}
   /* modal */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;align-items:flex-end;justify-content:center}
   .modal-bg.show{display:flex}
@@ -128,6 +139,17 @@
 <div id="list"></div>
 <div class="empty" id="empty">Nothing matches that search.</div>
 
+<div class="backuppanel" id="backuppanel">
+  <div class="bp-head">Backup &amp; transfer</div>
+  <div class="bp-sub">Save everything (par levels, stocktake, added &amp; removed items) to a file, or load it onto another phone.</div>
+  <div class="bp-btns">
+    <button class="bp-btn" onclick="exportSetup()">⤓ Export setup</button>
+    <button class="bp-btn" onclick="document.getElementById('importfile').click()">⤒ Import setup</button>
+  </div>
+  <input type="file" id="importfile" accept="application/json,.json" style="display:none" onchange="importSetup(event)">
+</div>
+
+<div class="restorebar" id="restorebar" style="display:none"></div>
 <div class="footnote" id="datesub">—</div>
 
 <div class="actionbar">
@@ -158,25 +180,31 @@
 </div>
 
 <script>
-const BASE_DATA = [{"zone": "CHILLED", "items": ["Cheese - Blue vein (in boxes)", "Bacon", "Caesar Dressing", "Cheese - Camembert (in bricks)", "Cheese - Feta (in boxes)", "Cheese - Parmesan", "Cheese - Smoked Cheddar", "Cheese - Mozzarella", "Chorizo", "Cheese - Cream Cheese", "Custard", "Cheese - Dairy free mozz", "Cheese - Dairy free cheddar", "Ham", "Pepperoni", "Salami", "Sour Cream"]}, {"zone": "FROZEN", "items": ["Avocado pulp (in bags)", "Blueberries", "Brownies (in boxes)", "Buffalo Mozzarella", "Crumbed Camembert (in bags)", "Capsicum (in bags)", "Cheesecake (in boxes)", "Chilli Peppers Red", "Corn Nuggets", "Demon Pasta Sauce", "Donuts", "Garlic Bread", "Gluten free garlic breads (each)", "Gelato - Chocolate", "Gelato - Black Doris Plum", "Gelato - Vanilla Bean", "Gelato - Sea Salt caramel", "Gluten Free Double Base", "Gluten Free Snack Base", "Hash sticks", "Impossible Meat", "Jalapeno Poppers", "Lamb Shanks", "Mozzarella Sticks", "Onion Rings", "Peas for lamb shanks", "Plant Based Chorizo", "Plant Based Patties", "Prawn horns", "Premium Beef Balls", "Quorn Pieces", "Smoked Salmon", "Spirit Pasta", "Steak (in bags)", "Vegan Nuggets (Quorn)", "Fries (in bags)", "Wedges (in bags)"]}, {"zone": "Sauces", "items": ["Apricot Sauce (in bags)", "Base sauce (in bags)", "Bearnaise Sauce (in bags)", "Chocolate Sauce (in bottles)", "Cola rib Sauce (in bottles)", "Cranberry Sauce (in bags)", "Honey Mustard (in bags)", "Huffmans hot sauce (in bags)", "Lust BBQ Sauce (in bags)", "Mayo (in bags)", "Smokey BBQ (in bags)", "Spicy APA (in bags)", "Sweet Chilli Sauce (in bags)", "Tomato Ketchup (in bags)", "Tomato Salsa (in bags)", "Truffle Hollandaise (in bags)", "Satay sauce (in bags)", "Basil pesto (in bags)"]}, {"zone": "Nuts/Seasonings/Etc", "items": ["Cajun Seasoning", "Lemon Pepper Seasoning", "CHilli + Lime Seasoning", "Korean BBQ Seasoning", "Cashew Nuts", "Pine Nuts", "Sunflower Seeds", "Caster SUgar", "Brown SUgar", "Cinnamon", "Salt", "Garlic granules", "Black Pepper", "Rosemary"]}, {"zone": "DRY GOODS", "items": ["Anchovies", "Balsamic Vinegar", "Box - side boxes", "Box - Unholy Donuts", "Box - Snack (in reams)", "Box - double (in reams)", "Box - snack thin (in reams)", "Box - Double thin (in Reams)", "Brownie Lid", "Brownie Tray", "Bundaberg small", "Bundaberg large", "Canola Oil", "Capers", "Chocolate buttons - dark", "Chocolate Buttons - white", "Cutlery - Knife", "Cutlery - fork", "Dip Cup 35ml", "Dip Cup 50ml", "Dips - bbq", "Dips - chipotle mayo", "Dips - Buffalo", "Dips - garlic mayo", "Dips - sweet chilli", "Dips - tomato ketchup", "Flour", "Foil Tray for ribs/shanks", "Gherkins", "Gloves - XL", "Gloves - Large", "Gloves - Medium", "Jalapenos", "Lid foil pop up (pastas)", "Lime & Coriander dressing", "Mustard Seed Dressing", "Napkins", "Olives", "Paper bag (small 1 ply)", "Paper bag (medium 2 ply)", "Paper bag (large w/ handles)", "Pineapple pieces", "Potato Mash Powder", "Rectangle Paperboard Trays", "Refried Beans", "Salad Containers", "Semolina", "Sundried Tomato Strips", "Tape - Hell", "Whittakers Dark", "Whittakers Milk", "Yeast"]}, {"zone": "CHEMICALS", "items": ["Oven and Grill Cleaner", "Dishwash detergent", "Floor and Hard Surface", "All Purpose Cleaner Sanitiser", "Soap, Foaming", "Hand Sanitiser", "Blue Plasters"]}, {"zone": "CHICKEN + Ribs", "items": ["Chicken Strips", "Chicken Tenders (in bags)", "Popcorn Chicken", "Chicken Nibbles", "Ribs"]}];
+const BASE_DATA = [{"zone": "CHILLED", "items": ["Cheese - Blue vein (in boxes)", "Bacon (in bags)", "Caesar Dressing", "Cheese - Camembert (in bricks)", "Cheese - Feta (in boxes)", "Cheese - Parmesan", "Cheese - Smoked Cheddar", "Cheese - Mozzarella", "Chorizo (in bags)", "Cheese - Cream Cheese", "Custard", "Cheese - Dairy free mozz", "Cheese - Dairy free cheddar", "Ham (in bags)", "Pepperoni", "Salami (in bags)", "Sour Cream"]}, {"zone": "FROZEN", "items": ["Avocado pulp (in bags)", "Blueberries", "Brownies (in boxes)", "Buffalo Mozzarella", "Crumbed Camembert (in bags)", "Capsicum (in bags)", "Cheesecake (in boxes)", "Chilli Peppers Red", "Corn Nuggets", "Demon Pasta Sauce", "Donuts", "Garlic Bread", "Gluten free garlic breads (each)", "Gelato - Chocolate", "Gelato - Black Doris Plum", "Gelato - Vanilla Bean", "Gelato - Sea Salt caramel", "Gluten Free Double Base", "Gluten Free Snack Base", "Hash sticks", "Impossible Meat", "Jalapeno Poppers", "Lamb Shanks", "Mozzarella Sticks", "Onion Rings", "Peas for lamb shanks", "Plant Based Chorizo", "Plant Based Patties", "Prawn horns", "Premium Beef Balls", "Quorn Pieces", "Smoked Salmon", "Spirit Pasta", "Steak (in bags)", "Vegan Nuggets (Quorn)", "Fries (in bags)", "Wedges (in bags)"]}, {"zone": "Sauces", "items": ["Apricot Sauce (in bags)", "Base sauce (in bags)", "Bearnaise Sauce (in bags)", "Chocolate Sauce (in bottles)", "Cola rib Sauce (in bottles)", "Cranberry Sauce (in bags)", "Honey Mustard (in bags)", "Huffmans hot sauce (in bags)", "Lust BBQ Sauce (in bags)", "Mayo (in bags)", "Smokey BBQ (in bags)", "Spicy APA (in bags)", "Sweet Chilli Sauce (in bags)", "Tomato Ketchup (in bags)", "Tomato Salsa (in bags)", "Truffle Hollandaise (in bags)", "Satay sauce (in bags)", "Basil pesto (in bags)"]}, {"zone": "Nuts/Seasonings/Etc", "items": ["Cajun Seasoning", "Lemon Pepper Seasoning", "CHilli + Lime Seasoning", "Korean BBQ Seasoning", "Cashew Nuts", "Pine Nuts", "Sunflower Seeds", "Caster Sugar", "Brown Sugar", "Cinnamon", "Salt", "Garlic granules", "Black Pepper", "Rosemary"]}, {"zone": "DRY GOODS", "items": ["Anchovies", "Balsamic Vinegar", "Box - side boxes", "Box - Unholy Donuts", "Box - Snack (in reams)", "Box - double (in reams)", "Box - snack thin (in reams)", "Box - Double thin (in Reams)", "Brownie Lid", "Brownie Tray", "Bundaberg small", "Bundaberg large", "Canola Oil", "Capers", "Chocolate buttons - dark", "Chocolate Buttons - white", "Cutlery - Knife", "Cutlery - fork", "Dip Cup 35ml", "Dip Cup 50ml", "Dips - bbq", "Dips - chipotle mayo", "Dips - Buffalo", "Dips - garlic mayo", "Dips - sweet chilli", "Dips - tomato ketchup", "Flour", "Foil Tray for ribs/shanks", "Gherkins", "Gloves - XL", "Gloves - Large", "Gloves - Medium", "Jalapenos", "Lid foil pop up (pastas)", "Lime & Coriander dressing", "Mustard Seed Dressing", "Napkins", "Olives", "Paper bag (small 1 ply)", "Paper bag (medium 2 ply)", "Paper bag (large w/ handles)", "Pineapple pieces", "Potato Mash Powder", "Rectangle Paperboard Trays", "Refried Beans", "Salad Containers", "Semolina", "Sundried Tomato Strips", "Tape - Hell", "Whittakers Dark", "Whittakers Milk", "Yeast"]}, {"zone": "CHEMICALS", "items": ["Oven and Grill Cleaner", "Dishwash detergent", "Floor and Hard Surface", "All Purpose Cleaner Sanitiser", "Soap, Foaming", "Hand Sanitiser", "Blue Plasters"]}, {"zone": "CHICKEN + Ribs", "items": ["Chicken Strips", "Chicken Tenders (in bags)", "Popcorn Chicken", "Chicken Nibbles", "Ribs"]}];
 const LS_KEY = "hellStockOrder_v1";
 let state = load();
-if(!state.custom) state.custom = {};   // { zone: [names...] }
+if(!state.custom) state.custom = {};   // { zone: [names...] }  added items
+if(!state.hidden) state.hidden = {};   // { zone: [names...] }  removed built-ins
 
 function keyOf(zone, item){ return zone + "||" + item; }
 function load(){
   try{ const raw = localStorage.getItem(LS_KEY); if(raw) return JSON.parse(raw); }catch(e){}
   try{ const old = localStorage.getItem("pizzaStockOrder_v1"); if(old) return JSON.parse(old); }catch(e){}
-  return {par:{}, take:{}, custom:{}};
+  return {par:{}, take:{}, custom:{}, hidden:{}};
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 
-// Merged view: base items + custom items per zone (custom appended, flagged)
+// Merged view: base items (minus hidden) + custom items per zone
 function zonesMerged(){
   return BASE_DATA.map(z=>{
+    const hidden = (state.hidden[z.zone]||[]);
+    const base = z.items.filter(it=> !hidden.includes(it));
     const custom = (state.custom[z.zone]||[]);
-    return { zone:z.zone, base:z.items.slice(), custom:custom.slice() };
+    return { zone:z.zone, base:base.slice(), custom:custom.slice() };
   });
+}
+function hiddenCount(){
+  return Object.values(state.hidden).reduce((n,arr)=>n+(arr?arr.length:0),0);
 }
 
 function orderQty(k){
@@ -195,9 +223,12 @@ function makeRow(zoneName, it, isCustom){
   const span = document.createElement('span'); span.textContent = it; nm.appendChild(span);
   if(isCustom){
     const tag = document.createElement('span'); tag.className="tag"; tag.textContent="Added"; nm.appendChild(tag);
-    const rm = document.createElement('button'); rm.className="rm"; rm.textContent="✕"; rm.title="Remove item";
-    rm.addEventListener('click', ()=>removeCustom(zoneName, it)); nm.appendChild(rm);
   }
+  const rm = document.createElement('button'); rm.className="rm"; rm.textContent="✕";
+  rm.title="Remove item";
+  if(isCustom){ rm.addEventListener('click', ()=>removeCustom(zoneName, it)); }
+  else { rm.addEventListener('click', ()=>hideItem(zoneName, it)); }
+  nm.appendChild(rm);
 
   const parCell = document.createElement('div'); parCell.className="cell par-cell";
   parCell.innerHTML = '<span class="cap">Par</span>';
@@ -240,7 +271,17 @@ function render(){
     wrap.appendChild(add);
     zone.appendChild(wrap); list.appendChild(zone);
   });
+  renderRestore();
   refreshAll();
+}
+
+function renderRestore(){
+  const el = document.getElementById('restorebar');
+  const n = hiddenCount();
+  if(n===0){ el.style.display="none"; el.innerHTML=""; return; }
+  el.style.display="block";
+  el.innerHTML = '<span class="rb-txt">'+n+' item'+(n===1?'':'s')+' removed</span>'+
+                 '<button class="rb-btn" onclick="restoreAll()">Restore all</button>';
 }
 
 function updateRow(k){
@@ -330,6 +371,17 @@ function removeCustom(zone, name){
   const k = keyOf(zone,name); delete state.par[k]; delete state.take[k];
   save(); render(); toast("Removed: "+name);
 }
+function hideItem(zone, name){
+  if(!confirm('Remove "'+name+'" from the list? You can restore it later from the banner at the bottom.')) return;
+  if(!state.hidden[zone]) state.hidden[zone]=[];
+  if(!state.hidden[zone].includes(name)) state.hidden[zone].push(name);
+  const k = keyOf(zone,name); delete state.par[k]; delete state.take[k];
+  save(); render(); toast("Removed: "+name);
+}
+function restoreAll(){
+  if(!confirm("Restore all removed items? Added items aren't affected.")) return;
+  state.hidden = {}; save(); render(); toast("Removed items restored");
+}
 
 function pad(s,n){ s=String(s); return s + " ".repeat(Math.max(0,n-s.length)); }
 function buildOrderText(){
@@ -356,6 +408,48 @@ function downloadOrder(){
   const a = document.createElement('a'); a.href=url; a.download="hell-stock-order-"+stamp+".txt";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url),1000); toast("Order downloaded");
+}
+
+// ---- Backup / transfer ----
+function exportSetup(){
+  const payload = {
+    app: "hell-stock-order",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    par: state.par || {},
+    take: state.take || {},
+    custom: state.custom || {},
+    hidden: state.hidden || {}
+  };
+  const stamp = new Date().toISOString().slice(0,10);
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download="hell-stock-setup-"+stamp+".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000); toast("Setup exported");
+}
+function importSetup(ev){
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = ""; // allow re-importing same file later
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    let data;
+    try{ data = JSON.parse(reader.result); }
+    catch(e){ alert("That file isn't a valid setup file."); return; }
+    if(!data || data.app !== "hell-stock-order"){
+      alert("That doesn't look like a Hell stock setup file."); return;
+    }
+    if(!confirm("Load this setup? It replaces the par levels, stocktake, added and removed items on THIS phone.")) return;
+    state.par    = data.par    || {};
+    state.take   = data.take   || {};
+    state.custom = data.custom || {};
+    state.hidden = data.hidden || {};
+    save(); render();
+    toast("Setup imported");
+  };
+  reader.onerror = function(){ alert("Couldn't read that file."); };
+  reader.readAsText(file);
 }
 
 let toastTimer;
