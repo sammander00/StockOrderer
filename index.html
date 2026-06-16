@@ -3,157 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Stock Order</title>
+<meta name="theme-color" content="#0a0a0a">
+<title>HELL — Stock Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1c1a17;
-    --paper:#f3ece1;
-    --card:#fbf7f0;
-    --line:#ddd2c1;
-    --rule:#c9bca7;
-    --accent:#c4451f;       /* tomato red */
-    --accent-soft:#fbe3d8;
-    --go:#2f6f4f;           /* basil green */
-    --go-soft:#dcebe1;
-    --muted:#7d7466;
-    --par:#e9b949;          /* set-once yellow */
-    --shadow:0 1px 0 rgba(0,0,0,.04), 0 2px 8px rgba(40,30,15,.06);
+    --black:#0a0a0a; --char:#161412; --card:#1e1b18; --line:#322c27; --rule:#473f38;
+    --blood:#d11317; --blood-deep:#8c0d10; --blood-soft:#3a1614;
+    --bone:#efe7d6; --bone-dim:#a89e8c; --ash:#6f6657;
+    --ember:#e8a33d; --ember-soft:#3a2c12;
+    --go:#7bbf6a; --go-soft:#1c2a16;
+    --shadow:0 2px 0 rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--paper);
-    color:var(--ink);
-    -webkit-text-size-adjust:100%;
-    padding-bottom:96px;
+    font-family:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--black); color:var(--bone);
+    -webkit-text-size-adjust:100%; padding-bottom:104px;
   }
   header{
     position:sticky;top:0;z-index:30;
-    background:var(--accent);
-    color:#fff;
-    padding:14px 16px 12px;
-    box-shadow:0 2px 10px rgba(40,20,10,.18);
+    background:radial-gradient(120% 140% at 50% -40%, rgba(209,19,23,.45) 0%, rgba(10,10,10,0) 60%),var(--black);
+    color:var(--bone); padding:16px 16px 12px;
+    border-bottom:2px solid var(--blood); box-shadow:0 6px 20px rgba(0,0,0,.5);
   }
-  .h-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  h1{
-    font-size:19px;margin:0;font-weight:800;letter-spacing:.3px;
-    text-transform:uppercase;
-  }
-  .h-sub{font-size:11.5px;opacity:.85;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
-  .ordercount{
-    font-size:12px;font-weight:700;background:rgba(255,255,255,.16);
-    padding:4px 9px;border-radius:20px;white-space:nowrap;
-  }
-  .modebar{
-    display:flex;gap:6px;margin-top:11px;
-  }
-  .mode{
-    flex:1;text-align:center;font-size:12.5px;font-weight:700;
-    padding:8px 4px;border-radius:9px;cursor:pointer;
-    background:rgba(255,255,255,.14);color:#fff;border:none;
-    letter-spacing:.3px;
-  }
-  .mode.on{background:#fff;color:var(--accent)}
-  .hint{
-    background:var(--card);border-bottom:1px solid var(--line);
-    padding:10px 16px;font-size:12.5px;color:var(--muted);line-height:1.45;
-  }
-  .hint b{color:var(--ink)}
-  .zone{margin:0}
-  .zone-head{
-    position:sticky;top:108px;z-index:20;
-    background:var(--ink);color:var(--paper);
-    padding:9px 16px;font-size:13px;font-weight:800;
-    letter-spacing:1.2px;text-transform:uppercase;
-    display:flex;justify-content:space-between;align-items:center;
-  }
-  .zone-head .z-n{font-size:11px;font-weight:600;opacity:.6;letter-spacing:.5px}
+  .h-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .sigil{width:38px;height:38px;flex:0 0 auto}
+  h1{font-family:"Oswald",sans-serif;font-size:25px;margin:0;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;line-height:1;color:var(--bone)}
+  h1 .sub-line{display:block;font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:2.2px;color:var(--blood);margin-top:3px}
+  .ordercount{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;background:var(--blood);color:#fff;padding:5px 11px;border-radius:2px;white-space:nowrap;letter-spacing:.6px;text-transform:uppercase;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+  .modebar{display:flex;gap:6px;margin-top:13px}
+  .mode{flex:1;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:9px 4px;border-radius:2px;cursor:pointer;background:transparent;color:var(--bone-dim);border:1.5px solid var(--rule)}
+  .mode.on{background:var(--blood);color:#fff;border-color:var(--blood)}
+  .hint{background:var(--char);border-bottom:1px solid var(--line);padding:11px 16px;font-size:13px;color:var(--bone-dim);line-height:1.5}
+  .hint b{color:var(--bone);font-weight:700}
+  .zone-head{position:sticky;top:120px;z-index:20;background:var(--blood);color:#fff;padding:9px 16px;font-family:"Oswald",sans-serif;font-size:14px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,0,0,.25)}
+  .zone-head .z-n{font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:600;opacity:.8;letter-spacing:1px}
   .rowwrap{padding:0 10px}
-  .row{
-    display:grid;
-    grid-template-columns: 1fr 58px 58px 54px;
-    align-items:center;
-    gap:6px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:11px;
-    padding:8px 10px;
-    margin:7px 0;
-    box-shadow:var(--shadow);
-  }
-  .row.toorder{border-color:var(--accent);background:#fff}
-  .nm{font-size:13.5px;font-weight:600;line-height:1.2;min-width:0;word-break:break-word}
-  .col-lbl{
-    display:none;
-  }
-  .cell{display:flex;flex-direction:column;align-items:center;gap:2px}
-  .cell .cap{font-size:8.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-  input.num{
-    width:100%;height:40px;border-radius:9px;border:1.5px solid var(--rule);
-    text-align:center;font-size:17px;font-weight:700;color:var(--ink);
-    background:#fff;padding:0;
-    font-variant-numeric:tabular-nums;
-  }
-  input.num:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  input.par{background:#fff8e6;border-color:var(--par)}
-  input.par:focus{border-color:#caa12f;box-shadow:0 0 0 3px #f6e6b8}
-  .ordbox{
-    width:100%;height:40px;border-radius:9px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;
-    background:#efe9df;color:var(--muted);
-  }
-  .ordbox.go{background:var(--go-soft);color:var(--go)}
-  .ordbox.big{background:var(--accent);color:#fff}
-  /* hide par column when in stocktake mode */
+  .row{display:grid;grid-template-columns:1fr 58px 58px 54px;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rule);border-radius:6px;padding:9px 11px;margin:7px 0;box-shadow:var(--shadow)}
+  .row.toorder{border-color:var(--blood);border-left-color:var(--blood);background:#241a18}
+  .row.custom{border-left-color:var(--ember)}
+  .row.custom.toorder{border-left-color:var(--blood)}
+  .nm{font-size:14px;font-weight:600;line-height:1.2;min-width:0;word-break:break-word;color:var(--bone);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tag{font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ember);border:1px solid var(--ember);border-radius:2px;padding:1px 4px;line-height:1.3}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cell .cap{font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ash)}
+  input.num{width:100%;height:42px;border-radius:4px;border:1.5px solid var(--rule);text-align:center;font-size:18px;font-weight:700;color:var(--bone);background:var(--black);padding:0;font-variant-numeric:tabular-nums}
+  input.num:focus{outline:none;border-color:var(--blood);box-shadow:0 0 0 3px var(--blood-soft)}
+  input.par{background:#221a0c;border-color:var(--ember);color:var(--ember)}
+  input.par:focus{border-color:var(--ember);box-shadow:0 0 0 3px var(--ember-soft)}
+  .ordbox{width:100%;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--char);color:var(--ash);border:1.5px solid transparent}
+  .ordbox.go{background:var(--go-soft);color:var(--go);border-color:#33491f}
+  .ordbox.big{background:var(--blood);color:#fff;border-color:var(--blood-deep)}
   body.mode-take .par-cell{display:none}
   body.mode-take .row{grid-template-columns:1fr 58px 54px}
   body.mode-setup .row{grid-template-columns:1fr 58px 58px 54px}
-  body.mode-setup .take-cell, body.mode-setup .ord-cell{opacity:.5}
-  .actionbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:40;
-    background:rgba(243,236,225,.96);
-    backdrop-filter:blur(8px);
-    border-top:1px solid var(--rule);
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    display:flex;gap:8px;
-  }
-  .btn{
-    flex:1;border:none;border-radius:11px;padding:13px 8px;
-    font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;
-  }
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--rule);flex:0 0 auto;padding:13px 16px}
+  body.mode-setup .take-cell, body.mode-setup .ord-cell{opacity:.45}
+  /* remove button only in setup mode, only on custom rows */
+  .rm{display:none;border:none;background:transparent;color:var(--blood);font-size:18px;font-weight:700;cursor:pointer;line-height:1;padding:2px 4px;border-radius:3px}
+  body.mode-setup .row.custom .rm{display:inline-block}
+  .addbtn{width:calc(100% - 0px);margin:4px 0 10px;display:none;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ember);border:1.5px dashed var(--ember);border-radius:6px;padding:11px;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+  body.mode-setup .addbtn{display:flex}
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);border-top:2px solid var(--blood);padding:11px 12px calc(11px + env(safe-area-inset-bottom));display:flex;gap:8px}
+  .btn{flex:1;border:none;border-radius:3px;padding:14px 8px;font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;letter-spacing:1.2px;cursor:pointer;text-transform:uppercase}
+  .btn.primary{background:var(--blood);color:#fff}
+  .btn.ghost{background:transparent;color:var(--bone);border:1.5px solid var(--rule);flex:0 0 auto;padding:14px 18px}
   .btn:active{transform:translateY(1px)}
-  .toast{
-    position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);
-    background:var(--ink);color:#fff;padding:11px 18px;border-radius:24px;
-    font-size:13px;font-weight:600;opacity:0;pointer-events:none;
-    transition:all .25s;z-index:50;white-space:nowrap;
-  }
+  .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:var(--blood);color:#fff;padding:12px 20px;border-radius:3px;font-family:"Barlow Condensed",sans-serif;letter-spacing:.8px;text-transform:uppercase;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:50;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .search{padding:10px 12px 2px}
-  .search input{
-    width:100%;height:42px;border-radius:11px;border:1.5px solid var(--rule);
-    padding:0 14px;font-size:15px;background:#fff;color:var(--ink);
-  }
-  .search input:focus{outline:none;border-color:var(--accent)}
-  .empty{display:none;text-align:center;color:var(--muted);font-size:14px;padding:40px 20px}
-  @media (min-width:560px){
-    .rowwrap{max-width:620px;margin:0 auto}
-    .zone-head{max-width:620px;margin:0 auto;border-radius:0}
-  }
+  .search{padding:11px 12px 2px}
+  .search input{width:100%;height:44px;border-radius:4px;border:1.5px solid var(--rule);padding:0 14px;font-size:15px;background:var(--char);color:var(--bone);font-family:"Barlow",sans-serif}
+  .search input::placeholder{color:var(--ash)}
+  .search input:focus{outline:none;border-color:var(--blood)}
+  .empty{display:none;text-align:center;color:var(--ash);font-size:14px;padding:40px 20px}
+  .footnote{text-align:center;padding:18px 20px 6px;color:var(--rule);font-family:"Barlow Condensed",sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  /* modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .modal-bg.show{display:flex}
+  .modal{width:100%;max-width:560px;background:var(--char);border-top:3px solid var(--ember);border-radius:12px 12px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .modal h2{font-family:"Oswald",sans-serif;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 4px;color:var(--bone)}
+  .modal p{margin:0 0 14px;font-size:13px;color:var(--bone-dim)}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ash);margin-bottom:5px}
+  .field input, .field select{width:100%;height:46px;border-radius:5px;border:1.5px solid var(--rule);background:var(--black);color:var(--bone);font-size:15px;padding:0 12px;font-family:"Barlow",sans-serif}
+  .field input:focus, .field select:focus{outline:none;border-color:var(--ember)}
+  .modal-actions{display:flex;gap:8px;margin-top:4px}
+  .modal-actions .btn.primary{background:var(--ember);color:#1a1206}
+  @media (min-width:560px){.rowwrap{max-width:620px;margin:0 auto}.zone-head{max-width:620px;margin:0 auto}.addbtn{max-width:620px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body class="mode-take">
 
 <header>
   <div class="h-row">
-    <h1>Stock Order</h1>
+    <div class="brand">
+      <svg class="sigil" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" stroke="#d11317" stroke-width="3"/>
+        <path d="M50 23c-13 0-23 9-23 22 0 7 3 12 7 16v9c0 2 2 4 4 4h2v-7h3v7h3v-7h3v7h3v-7h3v7h2c2 0 4-2 4-4v-9c4-4 7-9 7-16 0-13-10-22-23-22z" fill="#efe7d6"/>
+        <circle cx="42" cy="47" r="5" fill="#0a0a0a"/><circle cx="58" cy="47" r="5" fill="#0a0a0a"/>
+        <path d="M50 56l-3 6h6l-3-6z" fill="#0a0a0a"/>
+      </svg>
+      <h1>HELL<span class="sub-line">Stock &amp; Order — 666</span></h1>
+    </div>
     <span class="ordercount" id="count">0 to order</span>
   </div>
-  <div class="h-sub" id="datesub">Twice-weekly stocktake</div>
   <div class="modebar">
     <button class="mode on" id="m-take" onclick="setMode('take')">Stocktake</button>
     <button class="mode" id="m-setup" onclick="setMode('setup')">Set par levels</button>
@@ -161,15 +118,17 @@
 </header>
 
 <div class="hint" id="hint">
-  <b>Type what's on hand.</b> The order fills in by itself — anything below par turns red. Numbers save on this phone automatically.
+  <b>Type what's on hand.</b> The order fills itself — anything below par turns red. Numbers save on this phone, in this life or the next.
 </div>
 
 <div class="search">
-  <input type="search" id="searchbox" placeholder="Search items…" oninput="doSearch(this.value)" autocomplete="off">
+  <input type="search" id="searchbox" placeholder="Search the menu of sins…" oninput="doSearch(this.value)" autocomplete="off">
 </div>
 
 <div id="list"></div>
-<div class="empty" id="empty">No items match that search.</div>
+<div class="empty" id="empty">Nothing matches that search.</div>
+
+<div class="footnote" id="datesub">—</div>
 
 <div class="actionbar">
   <button class="btn ghost" onclick="clearStock()" title="Clear stocktake numbers">Reset</button>
@@ -178,23 +137,46 @@
 
 <div class="toast" id="toast"></div>
 
-<script>
-const DATA = [{"zone": "CHILLED", "items": ["Blue Vein Cheese", "Bacon", "Basil Pesto", "Caesar Dressing", "Camembert Cheese (In Bricks)", "Cheese - Feta", "Cheese - Parmesan", "Cheese - Smoked Cheddar", "Cheese - Mozerella", "Chorizo", "Cream Cheese", "Custard", "Dairy free Mozz", "Dairy Free Cheddar", "Ham", "Pepperoni", "Salami", "Satay Sauce", "Sour Cream"]}, {"zone": "FROZEN", "items": ["Avocado Pulp", "Blueberries", "Brownies (in boxes)", "Buffalo Mozzarella", "Crumbed Camembert (in bags)", "Capsicum", "Cheesecake", "Chilli Peppers red", "Corn Nuggets", "Demon Pasta Sauce", "Donuts", "Garlic Bread", "Gluten Free Garlic Bread", "Gelato - Chocolate", "Gelato - black dorris Plum", "Gelato - Vanilla Bean", "Gelato - Sea Salt caramel", "Gluten Free Double Base", "Gluten Free Snack Base", "Hash sticks", "Impossible Meat", "Jalapeno Poppers", "Lamb Shanks", "Mozzarella Sticks", "Onion Rings", "Peas for lamb shanks", "Plant Based Chorizo", "Plant Based Patties", "Prawn horns", "Premium Beef Balls", "Quorn Pieces", "Smoked Salmon", "Spirit Pasta", "Steak (in bags)", "Vegan Nuggets (Quorn)", "Fries (in bags)", "Wedges (in bags)"]}, {"zone": "Sauces", "items": ["Apricot Sauce", "Base sauce", "Bearnaise Sauce", "Chocolate Sauce", "Cola rib Sauce", "Cranberry Sauce", "Honey Mustard", "Huffmans hot sauce", "Lust BBQ Sauce", "Mayo", "Smokey BBQ", "Spicey APA", "Sweet Chilli Sauce", "Tomato Ketchup", "Tomato Salsa (in bottles)", "Truffle Hollandaise"]}, {"zone": "Nuts/Seasonings/Etc", "items": ["Cajun Seasoning", "Lemon Pepper Seasoning", "CHilli + Lime Seasoning", "Korean BBQ Seasoning", "Cashew Nuts", "Pine Nuts", "Sunflower Seeds", "Caster SUgar", "Brown SUgar", "Cinnamon", "Salt", "Garlic granules", "Black Pepper", "Rosemary"]}, {"zone": "DRY GOODS", "items": ["Anchovies", "Balsamic Vinegar", "box - side boxes", "Box - Unholy Donuts", "Box - Snack (in reams)", "box - double (in reams)", "box - snack thin (in reams)", "box - Double thin (in Reams)", "Brownie Lid", "Brownie Tray", "Bunderburg small", "Bunderburg large", "Canola Oil", "Capers", "Chocolate buttons - dark", "Chocolate Buttons - white", "Cutlery - Knife", "Cutlery - fork", "dip Cup 35ml", "dip Cup 50ml", "dips - bbq", "dips - chipotle mayo", "Dips - Buffalo", "dips - g.arlic mayo", "dips - sweet chilli", "dips - tomato ketchup", "Flour", "Foil Tray for ribs/shanks", "Gherkins", "Gloves - XL", "Gloves - Large", "Gloves - Medium", "Jalapenos", "Lid foil pop up (pastas)", "Lime & Corriander dressing", "Mustard Seed Dressing", "Napkins", "Olives", "Paper bag (small 1 ply)", "Paper bag (medium 2 ply)", "Paper bag (large w/ handles)", "Pinapple pieces", "Potato Mash Powder", "Rectangle Paperboard  Trays", "Refried Beans", "Salad Containers", "Semolina", "Sundried Tomato Strips", "Tape - Hell", "whittakers Dark", "Whittakers Milk", "Yeast"]}, {"zone": "CHEMICALS", "items": ["Oven and Grill Cleaner", "Dishwash detergent", "Floor and Hard Surface", "All Purpose Cleaner Sanitiser", "Soap, Foaming", "Hand Sanitiser", "Blue Plasters"]}, {"zone": "CHICKEN + Ribs", "items": ["Chicken Strips", "Chicken Tenders (in bags)", "Popcorn Chicken", "Chicken Nibbles", "Ribs"]}];
-const LS_KEY = "pizzaStockOrder_v1";
+<!-- Add item modal -->
+<div class="modal-bg" id="modalbg">
+  <div class="modal">
+    <h2>Add an item</h2>
+    <p>For limited-time products or supply changes. Saves on this phone and can be removed later.</p>
+    <div class="field">
+      <label for="ai-name">Item name</label>
+      <input type="text" id="ai-name" placeholder="e.g. Pumpkin (in bags)" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="ai-zone">Section</label>
+      <select id="ai-zone"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" style="flex:1" onclick="closeAdd()">Cancel</button>
+      <button class="btn primary" style="flex:1" onclick="confirmAdd()">Add item</button>
+    </div>
+  </div>
+</div>
 
-// state: { par:{itemKey:n}, take:{itemKey:n} }
+<script>
+const BASE_DATA = [{"zone": "CHILLED", "items": ["Cheese - Blue vein (in boxes)", "Bacon", "Caesar Dressing", "Cheese - Camembert (in bricks)", "Cheese - Feta (in boxes)", "Cheese - Parmesan", "Cheese - Smoked Cheddar", "Cheese - Mozzarella", "Chorizo", "Cheese - Cream Cheese", "Custard", "Cheese - Dairy free mozz", "Cheese - Dairy free cheddar", "Ham", "Pepperoni", "Salami", "Sour Cream"]}, {"zone": "FROZEN", "items": ["Avocado pulp (in bags)", "Blueberries", "Brownies (in boxes)", "Buffalo Mozzarella", "Crumbed Camembert (in bags)", "Capsicum (in bags)", "Cheesecake (in boxes)", "Chilli Peppers Red", "Corn Nuggets", "Demon Pasta Sauce", "Donuts", "Garlic Bread", "Gluten free garlic breads (each)", "Gelato - Chocolate", "Gelato - Black Doris Plum", "Gelato - Vanilla Bean", "Gelato - Sea Salt caramel", "Gluten Free Double Base", "Gluten Free Snack Base", "Hash sticks", "Impossible Meat", "Jalapeno Poppers", "Lamb Shanks", "Mozzarella Sticks", "Onion Rings", "Peas for lamb shanks", "Plant Based Chorizo", "Plant Based Patties", "Prawn horns", "Premium Beef Balls", "Quorn Pieces", "Smoked Salmon", "Spirit Pasta", "Steak (in bags)", "Vegan Nuggets (Quorn)", "Fries (in bags)", "Wedges (in bags)"]}, {"zone": "Sauces", "items": ["Apricot Sauce (in bags)", "Base sauce (in bags)", "Bearnaise Sauce (in bags)", "Chocolate Sauce (in bottles)", "Cola rib Sauce (in bottles)", "Cranberry Sauce (in bags)", "Honey Mustard (in bags)", "Huffmans hot sauce (in bags)", "Lust BBQ Sauce (in bags)", "Mayo (in bags)", "Smokey BBQ (in bags)", "Spicy APA (in bags)", "Sweet Chilli Sauce (in bags)", "Tomato Ketchup (in bags)", "Tomato Salsa (in bags)", "Truffle Hollandaise (in bags)", "Satay sauce (in bags)", "Basil pesto (in bags)"]}, {"zone": "Nuts/Seasonings/Etc", "items": ["Cajun Seasoning", "Lemon Pepper Seasoning", "CHilli + Lime Seasoning", "Korean BBQ Seasoning", "Cashew Nuts", "Pine Nuts", "Sunflower Seeds", "Caster SUgar", "Brown SUgar", "Cinnamon", "Salt", "Garlic granules", "Black Pepper", "Rosemary"]}, {"zone": "DRY GOODS", "items": ["Anchovies", "Balsamic Vinegar", "Box - side boxes", "Box - Unholy Donuts", "Box - Snack (in reams)", "Box - double (in reams)", "Box - snack thin (in reams)", "Box - Double thin (in Reams)", "Brownie Lid", "Brownie Tray", "Bundaberg small", "Bundaberg large", "Canola Oil", "Capers", "Chocolate buttons - dark", "Chocolate Buttons - white", "Cutlery - Knife", "Cutlery - fork", "Dip Cup 35ml", "Dip Cup 50ml", "Dips - bbq", "Dips - chipotle mayo", "Dips - Buffalo", "Dips - garlic mayo", "Dips - sweet chilli", "Dips - tomato ketchup", "Flour", "Foil Tray for ribs/shanks", "Gherkins", "Gloves - XL", "Gloves - Large", "Gloves - Medium", "Jalapenos", "Lid foil pop up (pastas)", "Lime & Coriander dressing", "Mustard Seed Dressing", "Napkins", "Olives", "Paper bag (small 1 ply)", "Paper bag (medium 2 ply)", "Paper bag (large w/ handles)", "Pineapple pieces", "Potato Mash Powder", "Rectangle Paperboard Trays", "Refried Beans", "Salad Containers", "Semolina", "Sundried Tomato Strips", "Tape - Hell", "Whittakers Dark", "Whittakers Milk", "Yeast"]}, {"zone": "CHEMICALS", "items": ["Oven and Grill Cleaner", "Dishwash detergent", "Floor and Hard Surface", "All Purpose Cleaner Sanitiser", "Soap, Foaming", "Hand Sanitiser", "Blue Plasters"]}, {"zone": "CHICKEN + Ribs", "items": ["Chicken Strips", "Chicken Tenders (in bags)", "Popcorn Chicken", "Chicken Nibbles", "Ribs"]}];
+const LS_KEY = "hellStockOrder_v1";
 let state = load();
+if(!state.custom) state.custom = {};   // { zone: [names...] }
 
 function keyOf(zone, item){ return zone + "||" + item; }
 function load(){
-  try{
-    const raw = localStorage.getItem(LS_KEY);
-    if(raw) return JSON.parse(raw);
-  }catch(e){}
-  return {par:{}, take:{}};
+  try{ const raw = localStorage.getItem(LS_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  try{ const old = localStorage.getItem("pizzaStockOrder_v1"); if(old) return JSON.parse(old); }catch(e){}
+  return {par:{}, take:{}, custom:{}};
 }
-function save(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+// Merged view: base items + custom items per zone (custom appended, flagged)
+function zonesMerged(){
+  return BASE_DATA.map(z=>{
+    const custom = (state.custom[z.zone]||[]);
+    return { zone:z.zone, base:z.items.slice(), custom:custom.slice() };
+  });
 }
 
 function orderQty(k){
@@ -204,65 +186,59 @@ function orderQty(k){
   return Math.max(0, Number(p) - Number(t));
 }
 
+function makeRow(zoneName, it, isCustom){
+  const k = keyOf(zoneName, it);
+  const row = document.createElement('div');
+  row.className = "row" + (isCustom?" custom":""); row.dataset.key = k; row.dataset.name = it.toLowerCase();
+
+  const nm = document.createElement('div'); nm.className = "nm";
+  const span = document.createElement('span'); span.textContent = it; nm.appendChild(span);
+  if(isCustom){
+    const tag = document.createElement('span'); tag.className="tag"; tag.textContent="Added"; nm.appendChild(tag);
+    const rm = document.createElement('button'); rm.className="rm"; rm.textContent="✕"; rm.title="Remove item";
+    rm.addEventListener('click', ()=>removeCustom(zoneName, it)); nm.appendChild(rm);
+  }
+
+  const parCell = document.createElement('div'); parCell.className="cell par-cell";
+  parCell.innerHTML = '<span class="cap">Par</span>';
+  const parIn = document.createElement('input'); parIn.className="num par"; parIn.type="number"; parIn.inputMode="numeric"; parIn.min="0";
+  parIn.value = (state.par[k] ?? "");
+  parIn.addEventListener('input', ()=>{ state.par[k]= parIn.value===""?"":Number(parIn.value); save(); updateRow(k); });
+  parCell.appendChild(parIn);
+
+  const takeCell = document.createElement('div'); takeCell.className="cell take-cell";
+  takeCell.innerHTML = '<span class="cap">On hand</span>';
+  const takeIn = document.createElement('input'); takeIn.className="num take"; takeIn.type="number"; takeIn.inputMode="numeric"; takeIn.min="0";
+  takeIn.value = (state.take[k] ?? "");
+  takeIn.addEventListener('input', ()=>{ state.take[k]= takeIn.value===""?"":Number(takeIn.value); save(); updateRow(k); });
+  takeCell.appendChild(takeIn);
+
+  const ordCell = document.createElement('div'); ordCell.className="cell ord-cell";
+  ordCell.innerHTML = '<span class="cap">Order</span>';
+  const ord = document.createElement('div'); ord.className="ordbox"; ordCell.appendChild(ord);
+
+  row.appendChild(nm); row.appendChild(parCell); row.appendChild(takeCell); row.appendChild(ordCell);
+  return row;
+}
+
 function render(){
   const list = document.getElementById('list');
   list.innerHTML = "";
-  DATA.forEach(z=>{
-    const zone = document.createElement('div');
-    zone.className = "zone";
-    zone.dataset.zone = z.zone;
-    const head = document.createElement('div');
-    head.className = "zone-head";
-    head.innerHTML = '<span>'+z.zone+'</span><span class="z-n">'+z.items.length+' items</span>';
+  zonesMerged().forEach(z=>{
+    const zone = document.createElement('div'); zone.className="zone"; zone.dataset.zone=z.zone;
+    const head = document.createElement('div'); head.className="zone-head";
+    const total = z.base.length + z.custom.length;
+    head.innerHTML = '<span>'+z.zone+'</span><span class="z-n">'+total+' items</span>';
     zone.appendChild(head);
-    const wrap = document.createElement('div');
-    wrap.className = "rowwrap";
-    z.items.forEach(it=>{
-      const k = keyOf(z.zone, it);
-      const row = document.createElement('div');
-      row.className = "row";
-      row.dataset.key = k;
-      row.dataset.name = it.toLowerCase();
-
-      const nm = document.createElement('div');
-      nm.className = "nm";
-      nm.textContent = it;
-
-      const parCell = document.createElement('div');
-      parCell.className = "cell par-cell";
-      parCell.innerHTML = '<span class="cap">Par</span>';
-      const parIn = document.createElement('input');
-      parIn.className = "num par";
-      parIn.type = "number"; parIn.inputMode="numeric"; parIn.min="0";
-      parIn.value = (state.par[k] ?? "");
-      parIn.addEventListener('input', ()=>{ state.par[k]= parIn.value===""?"":Number(parIn.value); save(); updateRow(k); });
-      parCell.appendChild(parIn);
-
-      const takeCell = document.createElement('div');
-      takeCell.className = "cell take-cell";
-      takeCell.innerHTML = '<span class="cap">On hand</span>';
-      const takeIn = document.createElement('input');
-      takeIn.className = "num take";
-      takeIn.type = "number"; takeIn.inputMode="numeric"; takeIn.min="0";
-      takeIn.value = (state.take[k] ?? "");
-      takeIn.addEventListener('input', ()=>{ state.take[k]= takeIn.value===""?"":Number(takeIn.value); save(); updateRow(k); });
-      takeCell.appendChild(takeIn);
-
-      const ordCell = document.createElement('div');
-      ordCell.className = "cell ord-cell";
-      ordCell.innerHTML = '<span class="cap">Order</span>';
-      const ord = document.createElement('div');
-      ord.className = "ordbox";
-      ordCell.appendChild(ord);
-
-      row.appendChild(nm);
-      row.appendChild(parCell);
-      row.appendChild(takeCell);
-      row.appendChild(ordCell);
-      wrap.appendChild(row);
-    });
-    zone.appendChild(wrap);
-    list.appendChild(zone);
+    const wrap = document.createElement('div'); wrap.className="rowwrap";
+    z.base.forEach(it=> wrap.appendChild(makeRow(z.zone, it, false)));
+    z.custom.forEach(it=> wrap.appendChild(makeRow(z.zone, it, true)));
+    // add-item button (setup mode only, via CSS)
+    const add = document.createElement('button'); add.className="addbtn";
+    add.innerHTML = '＋ Add item to '+z.zone;
+    add.addEventListener('click', ()=>openAdd(z.zone));
+    wrap.appendChild(add);
+    zone.appendChild(wrap); list.appendChild(zone);
   });
   refreshAll();
 }
@@ -270,28 +246,22 @@ function render(){
 function updateRow(k){
   const row = document.querySelector('.row[data-key="'+CSS.escape(k)+'"]');
   if(!row) return;
-  const ord = row.querySelector('.ordbox');
-  const q = orderQty(k);
-  row.classList.remove('toorder');
-  ord.classList.remove('go','big');
+  const ord = row.querySelector('.ordbox'); const q = orderQty(k);
+  row.classList.remove('toorder'); ord.classList.remove('go','big');
   if(q === null){ ord.textContent = "—"; }
   else if(q === 0){ ord.textContent = "0"; }
-  else { ord.textContent = q; ord.classList.add('go'); row.classList.add('toorder');
-         if(q >= 5) ord.classList.add('big'); }
+  else { ord.textContent = q; ord.classList.add('go'); row.classList.add('toorder'); if(q>=5) ord.classList.add('big'); }
   updateCount();
 }
-
-function refreshAll(){
-  DATA.forEach(z=>z.items.forEach(it=>updateRow(keyOf(z.zone,it))));
+function allKeys(){
+  const ks=[];
+  zonesMerged().forEach(z=>{ z.base.forEach(it=>ks.push(keyOf(z.zone,it))); z.custom.forEach(it=>ks.push(keyOf(z.zone,it))); });
+  return ks;
 }
-
+function refreshAll(){ allKeys().forEach(updateRow); }
 function updateCount(){
-  let n=0;
-  DATA.forEach(z=>z.items.forEach(it=>{
-    const q=orderQty(keyOf(z.zone,it));
-    if(q && q>0) n++;
-  }));
-  document.getElementById('count').textContent = n + (n===1?" to order":" to order");
+  let n=0; allKeys().forEach(k=>{ const q=orderQty(k); if(q&&q>0) n++; });
+  document.getElementById('count').textContent = n + " to order";
 }
 
 function setMode(m){
@@ -299,98 +269,101 @@ function setMode(m){
   document.getElementById('m-take').classList.toggle('on', m==='take');
   document.getElementById('m-setup').classList.toggle('on', m==='setup');
   const hint = document.getElementById('hint');
-  if(m==='setup'){
-    hint.innerHTML = '<b>Set the par for each item</b> — the level you want on hand for the week. You only do this once; it sticks. Order = Par − On hand.';
-  } else {
-    hint.innerHTML = "<b>Type what's on hand.</b> The order fills in by itself — anything below par turns red. Numbers save on this phone automatically.";
-  }
+  if(m==='setup'){ hint.innerHTML = '<b>Set the par for each item</b> — the level you want on hand for the week. Add limited-time items at the bottom of any section. Order = Par − On hand.'; }
+  else { hint.innerHTML = "<b>Type what's on hand.</b> The order fills itself — anything below par turns red. Numbers save on this phone, in this life or the next."; }
 }
 
 function doSearch(q){
-  q = q.trim().toLowerCase();
-  let anyVisible=false;
+  q = q.trim().toLowerCase(); let anyVisible=false;
   document.querySelectorAll('.zone').forEach(zone=>{
     let zoneHas=false;
     zone.querySelectorAll('.row').forEach(row=>{
       const match = !q || row.dataset.name.includes(q);
-      row.style.display = match ? "" : "none";
-      if(match) zoneHas=true;
+      row.style.display = match ? "" : "none"; if(match) zoneHas=true;
     });
-    zone.style.display = zoneHas ? "" : "none";
-    if(zoneHas) anyVisible=true;
+    // hide add buttons while searching
+    const add = zone.querySelector('.addbtn'); if(add) add.style.display = q ? "none" : "";
+    zone.style.display = zoneHas ? "" : "none"; if(zoneHas) anyVisible=true;
   });
   document.getElementById('empty').style.display = anyVisible ? "none":"block";
 }
 
 function clearStock(){
-  if(!confirm("Clear all 'on hand' numbers? Your par levels stay set.")) return;
-  state.take = {};
-  save();
+  if(!confirm("Clear all 'on hand' numbers? Par levels and added items stay.")) return;
+  state.take = {}; save();
   document.querySelectorAll('input.take').forEach(i=>i.value="");
-  refreshAll();
-  toast("Stocktake cleared");
+  refreshAll(); toast("Stocktake cleared");
+}
+
+// ---- Add / remove custom items ----
+let addZone = null;
+function openAdd(zone){
+  addZone = zone;
+  const sel = document.getElementById('ai-zone'); sel.innerHTML="";
+  BASE_DATA.forEach(z=>{ const o=document.createElement('option'); o.value=z.zone; o.textContent=z.zone; if(z.zone===zone) o.selected=true; sel.appendChild(o); });
+  document.getElementById('ai-name').value="";
+  document.getElementById('modalbg').classList.add('show');
+  setTimeout(()=>document.getElementById('ai-name').focus(),50);
+}
+function closeAdd(){ document.getElementById('modalbg').classList.remove('show'); addZone=null; }
+function capFirst(s){ s=s.trim(); for(let i=0;i<s.length;i++){ if(/[a-z]/i.test(s[i])) return s.slice(0,i)+s[i].toUpperCase()+s.slice(i+1);} return s; }
+function confirmAdd(){
+  let name = capFirst(document.getElementById('ai-name').value);
+  const zone = document.getElementById('ai-zone').value;
+  if(!name){ toast("Enter a name"); return; }
+  const exists = (BASE_DATA.find(z=>z.zone===zone)?.items||[]).some(x=>x.toLowerCase()===name.toLowerCase())
+              || (state.custom[zone]||[]).some(x=>x.toLowerCase()===name.toLowerCase());
+  if(exists){ toast("Already in that section"); return; }
+  if(!state.custom[zone]) state.custom[zone]=[];
+  state.custom[zone].push(name); save();
+  closeAdd(); render();
+  // ensure we're in setup mode so they can set par right away
+  if(!document.body.classList.contains('mode-setup')) setMode('setup');
+  toast("Added: "+name);
+  const k = keyOf(zone,name);
+  const row = document.querySelector('.row[data-key="'+CSS.escape(k)+'"]');
+  if(row){ row.scrollIntoView({behavior:'smooth',block:'center'}); row.querySelector('input.par').focus(); }
+}
+function removeCustom(zone, name){
+  if(!confirm('Remove "'+name+'"? Its par and stocktake numbers will be deleted.')) return;
+  state.custom[zone] = (state.custom[zone]||[]).filter(x=>x!==name);
+  const k = keyOf(zone,name); delete state.par[k]; delete state.take[k];
+  save(); render(); toast("Removed: "+name);
 }
 
 function pad(s,n){ s=String(s); return s + " ".repeat(Math.max(0,n-s.length)); }
-
 function buildOrderText(){
   const today = new Date();
   const ds = today.toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
-  let lines = [];
-  lines.push("STOCK ORDER");
-  lines.push(ds);
-  lines.push("=".repeat(34));
-  lines.push("");
+  let lines = ["HELL PIZZA — STOCK ORDER", ds, "=".repeat(34), ""];
   let grand=0;
-  DATA.forEach(z=>{
+  zonesMerged().forEach(z=>{
     const rows=[];
-    z.items.forEach(it=>{
-      const q=orderQty(keyOf(z.zone,it));
-      if(q && q>0){ rows.push([it,q]); grand++; }
-    });
+    z.base.concat(z.custom).forEach(it=>{ const q=orderQty(keyOf(z.zone,it)); if(q&&q>0){ rows.push([it,q]); grand++; } });
     if(rows.length){
-      lines.push(z.zone.toUpperCase());
-      lines.push("-".repeat(z.zone.length));
+      lines.push(z.zone.toUpperCase()); lines.push("-".repeat(z.zone.length));
       rows.forEach(r=>{ lines.push("  "+pad(r[0],30)+"  x "+r[1]); });
       lines.push("");
     }
   });
-  if(grand===0){
-    lines.push("(Nothing below par — no order needed.)");
-  } else {
-    lines.push("=".repeat(34));
-    lines.push("Total lines to order: "+grand);
-  }
+  if(grand===0){ lines.push("(Nothing below par — no order needed.)"); }
+  else { lines.push("=".repeat(34)); lines.push("Total lines to order: "+grand); }
   return lines.join("\n");
 }
-
 function downloadOrder(){
-  const txt = buildOrderText();
-  const today = new Date();
-  const stamp = today.toISOString().slice(0,10);
-  const blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = "stock-order-"+stamp+".txt";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 1000);
-  toast("Order downloaded");
+  const txt = buildOrderText(); const stamp = new Date().toISOString().slice(0,10);
+  const blob = new Blob([txt], {type:"text/plain;charset=utf-8"}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download="hell-stock-order-"+stamp+".txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000); toast("Order downloaded");
 }
 
 let toastTimer;
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
-}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800); }
 
-// date sub
 document.getElementById('datesub').textContent =
-  new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}) + " · the best damned stocktake";
+document.getElementById('modalbg').addEventListener('click', e=>{ if(e.target.id==='modalbg') closeAdd(); });
 
 render();
 </script>

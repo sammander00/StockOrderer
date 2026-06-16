@@ -1,6 +1,7 @@
-# Pizza Shop Stock Order
+# HELL — Stock Order
 
-A single-page web app for twice-weekly stocktake and ordering. Works on your
+A single-page web app for twice-weekly stocktake and ordering, themed in the
+Hell Pizza NZ style (black / blood red / bone) for back-of-house use. Works on your
 phone, calculates order quantities from par levels, and downloads a clean order
 file. No accounts, no server, no Google Forms.
 
@@ -12,6 +13,18 @@ file. No accounts, no server, no Google Forms.
   showing only what needs ordering.
 - Your par levels and numbers save **in the browser on that phone** between
   visits.
+
+## Adding items (limited-time products / supply changes)
+1. Tap **Set par levels** at the top.
+2. Scroll to the bottom of any section and tap **＋ Add item to [section]**.
+3. Type the item name, confirm the section, and tap **Add item**. It appears
+   with an amber **ADDED** tag and you can set its par straight away.
+4. To remove one, stay in **Set par levels** and tap the **✕** next to an added
+   item. Built-in items can't be removed, only added ones.
+
+Added items behave like any other: they take par/on-hand numbers, calculate
+order quantities, and appear in the downloaded order file. They save on that
+phone only.
 
 ## Put it online with GitHub Pages (free)
 1. Sign in at github.com (or create a free account).
